@@ -314,6 +314,55 @@ labeled lines:
     page-1 preview image's media URL.
 
 ============================================================
+SOCIAL POSTS (social.txt)
+============================================================
+For every issue folder that has a wordpress.html (newsletters and blog
+posts; not Compliance Corner email-only issues), also create social.txt
+in the same folder.
+
+social.txt has exactly four sections, in this order, each starting with
+its heading on its own line:
+Facebook:
+LinkedIn Personal:
+LinkedIn Company:
+X:
+
+Rules for every section:
+- Mirror the WordPress article: same premise, key points, facts, and
+  tone. Add nothing that is not in the article.
+- Use as much of the platform's character limit as the article supports,
+  but never more than the article itself. Count links and spaces.
+  - Facebook: up to the full article length (limit 63,206).
+  - LinkedIn Personal: up to 3,000 characters. Written in Dustin's
+    first-person voice.
+  - LinkedIn Company: up to 3,000 characters. Written in Atria's voice
+    ("we").
+  - X: up to 280 characters. Links count as 23 characters each.
+- Include both links as placeholders, typed exactly: [POST LINK] for the
+  WordPress article and [PDF LINK] for the newsletter PDF. Blog posts with
+  no PDF use [POST LINK] only.
+- Plain text only: no markdown, no HTML. Line breaks are fine. Use no
+  more than 3 hashtags, and put them at the end.
+- Keep the article's disclaimers and crisis lines (for example 988) word
+  for word.
+- After each section, add a line "Characters: <count>" counted with the
+  placeholders replaced by 23-character links.
+
+Counting: never estimate. Write the four sections, then run
+  python3 count-social.py ~/out/[folder name]/[folder name]_social.txt \
+    --article ~/out/[folder name]/[folder name]_wordpress.html --write
+from the kit repository. It counts each section (placeholders as 23
+characters), writes the "Characters:" lines, and prints PROBLEM lines
+for anything over a limit, longer than the article, missing a
+placeholder, over 3 hashtags, or containing markdown, HTML, or a real
+URL. Fix every PROBLEM and run it again until it prints none. If X is
+over 280, shorten X; never cut a disclaimer or crisis line from the
+longer sections to save space.
+Redrafts: rewrite social.txt from the new wordpress.html whenever the
+article changes, and run the counter again. A draft folder missing
+social.txt (older drafts) gets one on its next redraft.
+
+============================================================
 TRACK A - CLIENT NEWSLETTERS
 ============================================================
 Audience: Atria's existing clients. These are NOT prospects.
@@ -358,7 +407,7 @@ Risk-Report. Example: 2027-02-01_Benefits-101_Issue02_newsletter.pdf
    issue, and issue title filled in; [PDF LINK] and [PDF PREVIEW] stay
    as they are for posting. Write it in Track A tone, not Track B blog
    style. Follow WORDPRESS FILES above, and
-   write wordpress-post.txt with it.
+   write wordpress-post.txt with it, and social.txt per SOCIAL POSTS.
 4. email.txt  - subject, preview text, short body introducing the PDF.
    Audience matches the piece: Benefits 101 and Well-Being emails are
    written for employees, in the same plain, friendly voice as the
@@ -417,7 +466,8 @@ Track B files (prefix with YYYY-MM-DD_BlogPost_ using the post date):
    wordpress-post.txt.
 2. linkedin.txt - plain-text LinkedIn companion post. Note that the
    link slug is a best guess until published.
-3. review.txt - FLAGGED FOR REVIEW section (see STEP 3), sources, topic
+3. social.txt - per SOCIAL POSTS above ([POST LINK] only, no PDF).
+4. review.txt - FLAGGED FOR REVIEW section (see STEP 3), sources, topic
    rationale, overlap check, open questions.
 
 ============================================================
@@ -518,10 +568,11 @@ STEP 3 - SAVE AND DELIVER
    front for test rows). Put every deliverable in ~/out/[folder name]/,
    and name each file with the full prefix, exactly:
      [folder name]_newsletter.pptx, [folder name]_wordpress.html,
-     [folder name]_wordpress-post.txt (not for Compliance Corner),
+     [folder name]_wordpress-post.txt and [folder name]_social.txt
+     (not for Compliance Corner),
      [folder name]_email.txt, [folder name]_review.txt (Track A; no PDF)
    or [folder name]_wordpress.html, [folder name]_wordpress-post.txt,
-     [folder name]_linkedin.txt,
+     [folder name]_linkedin.txt, [folder name]_social.txt,
      [folder name]_review.txt
    (Track B). Not the kit's PDF, not issue.json, not QA images.
    Never create .md files. Track A review.txt starts with: "Review:
