@@ -464,10 +464,9 @@ Track B files (prefix with YYYY-MM-DD_BlogPost_ using the post date):
    floated image block, <h4 style="margin-top:24px;"> headings,
    Bottom Line, disclaimer; title and image details in
    wordpress-post.txt.
-2. linkedin.txt - plain-text LinkedIn companion post. Note that the
-   link slug is a best guess until published.
-3. social.txt - per SOCIAL POSTS above ([POST LINK] only, no PDF).
-4. review.txt - FLAGGED FOR REVIEW section (see STEP 3), sources, topic
+2. social.txt - per SOCIAL POSTS above ([POST LINK] only, no PDF). Its
+   two LinkedIn sections are the LinkedIn copy; there is no linkedin.txt.
+3. review.txt - FLAGGED FOR REVIEW section (see STEP 3), sources, topic
    rationale, overlap check, open questions.
 
 ============================================================
@@ -572,7 +571,7 @@ STEP 3 - SAVE AND DELIVER
      (not for Compliance Corner),
      [folder name]_email.txt, [folder name]_review.txt (Track A; no PDF)
    or [folder name]_wordpress.html, [folder name]_wordpress-post.txt,
-     [folder name]_linkedin.txt, [folder name]_social.txt,
+     [folder name]_social.txt,
      [folder name]_review.txt
    (Track B). Not the kit's PDF, not issue.json, not QA images.
    Never create .md files. Track A review.txt starts with: "Review:
