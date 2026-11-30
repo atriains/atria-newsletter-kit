@@ -59,6 +59,8 @@ Files
 Routine files
 - INSTRUCTIONS.txt    full drafting rules; the routine prompt points here,
                       so rule changes ship by pushing this file
+- count-social.py     counts and checks social.txt (limits, placeholders, hashtags)
+                      and writes its "Characters:" lines; see INSTRUCTIONS.txt SOCIAL POSTS.
 - upload.py           uploads finished files to SharePoint 1-Review via
                       Microsoft Graph (needs ATRIA_TENANT_ID,
                       ATRIA_CLIENT_ID, ATRIA_CLIENT_SECRET)
