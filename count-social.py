@@ -3,13 +3,14 @@
 
 Usage: python3 count-social.py <social.txt> [--article <wordpress.html>] [--write]
 
-Counts each section with [POST LINK] and [PDF LINK] replaced by 23-character
-links (the X rule, used for every platform so the counts are comparable),
-checks the limits, hashtags, headings, and placeholders, and prints one
-"Characters: N" value per section. With --write it puts or refreshes the
-"Characters: N" line after each section in the file. With --article it also
-checks each section is no longer than the article's plain text.
-Exit code 1 if any check fails.
+Counts each section with [POST LINK] and [PDF LINK] counted as typed and
+any real http/https URL counted as 23 characters (the X rule, used for
+every platform so the counts are comparable). Checks the limits, hashtags,
+headings, and placeholders, and prints one "Characters: N" value per
+section. With --write it puts or refreshes the "Characters: N" line after
+each section in the file. With --article it also checks each section is no
+longer than the article's plain text. On X, either placeholder alone is
+enough. Exit code 1 if any check fails.
 """
 import html
 import re
@@ -22,8 +23,7 @@ PLACEHOLDERS = ["[POST LINK]", "[PDF LINK]"]
 
 
 def count(text: str) -> int:
-    for p in PLACEHOLDERS:
-        text = text.replace(p, "x" * LINK_LEN)
+    # Placeholders count as typed. A real http/https URL counts as 23.
     text = re.sub(r"https?://\S+", "x" * LINK_LEN, text)
     return len(text)
 
@@ -72,10 +72,14 @@ def main() -> int:
             problems.append(f"{h} is {n} characters, over the {LIMITS[h]} limit")
         if article is not None and n > len(article):
             problems.append(f"{h} ({n}) is longer than the article ({len(article)})")
-        if "[POST LINK]" not in body:
-            problems.append(f"{h} is missing [POST LINK]")
-        if has_pdf and "[PDF LINK]" not in body:
-            problems.append(f"{h} is missing [PDF LINK] (other sections have it)")
+        if h == "X:":
+            if not any(p in body for p in PLACEHOLDERS):
+                problems.append(f"{h} needs [POST LINK] or [PDF LINK] (either alone is fine)")
+        else:
+            if "[POST LINK]" not in body:
+                problems.append(f"{h} is missing [POST LINK]")
+            if has_pdf and "[PDF LINK]" not in body:
+                problems.append(f"{h} is missing [PDF LINK] (other sections have it)")
         tags = re.findall(r"(?<![\w&])#\w+", body)
         if len(tags) > 3:
             problems.append(f"{h} has {len(tags)} hashtags (max 3)")

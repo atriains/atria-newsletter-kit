@@ -78,7 +78,7 @@ QA, files, upload, content log), with these differences:
   Atria-Topic-Ideas.txt for variety (personas, headlines, page 2).
 - Topic is the guardrail. When a Topic is given, the whole issue is about
   that topic: headline, hero, cards, levers, stats, questions, email,
-  WordPress post, and both image prompts stay inside it, and research and
+  WordPress post, and the image briefs stay inside it, and research and
   sources cover only it. If it is broad, pick the most useful angle
   within it for the audience and say which in review.txt. If it can't be
   covered well with Tier 1/2 sources, or part of it conflicts with the
@@ -115,13 +115,13 @@ that follows the rules and explain in review.txt.
    isn't there, stop and send a push notification saying so.
 2. Start from the source exactly as it is. Change only what the note
    asks for, plus anything that must change to stay consistent (for
-   example, an image's alt text when its prompt changes, or the email and
+   example, an image's alt text when its brief changes, or the email and
    WordPress text when a headline changes). Keep every other word,
    figure, and source as it is.
-3. Notes about images only (prompts, angles, which image is weak): keep
+3. Notes about images only (briefs, which image is weak): keep
    newsletter.pptx byte-for-byte (download and re-upload the same file)
-   and rewrite only the affected image prompts and alt text, following
-   IMAGE PROMPTS. Rewrite all three prompts of a set when the note says
+   and rewrite only the affected image briefs and alt text, following
+   IMAGE BRIEFS. Rewrite all three briefs of a set when the note says
    the set as a whole is off.
 4. Notes about content: rebuild issue.json from the source PowerPoint's
    text (python-pptx), so edits made in the PowerPoint by hand are kept,
@@ -231,84 +231,29 @@ labeled lines:
   Excerpt: [one or two sentences]
   Category: [Benefits 101 | Benefits Buzz | Well-Being | Risk Report | Blog]
   Featured image file: [kebab-name]-featured.png
-  Featured image prompt: [a detailed art-direction brief, 60-120 words]
-  Featured image prompt 2: [same standard, a clearly different scene]
-  Featured image prompt 3: [same standard, a third different scene]
-  Mid-article image prompt: [same standard, its own scene]
+  Featured image brief: [one line; see IMAGE BRIEFS]
+  Featured image brief 2: [same format, a clearly different scene]
+  Featured image brief 3: [same format, a third different scene]
+  Mid-article image brief: [same format, its own scene]
   Featured image alt text: [plain description]
-  Mid-article image file: [kebab-name].png  (must match the src in
-    wordpress.html: https://atriains.com/wp-content/uploads/YYYY/MM/
-    [kebab-name].png, YYYY/MM = send/post date)
+  Mid-article image file: [kebab-name].png
   Mid-article image alt text: [must match the alt in wordpress.html,
-    and describe what the prompt asks for; if the prompt has no
+    and describe what the brief asks for; if the brief has no
     people, the alt text has no people]
-  IMAGE PROMPTS (featured 1-3, mid-article, and Compliance Corner's email
-  prompts 1-3). Work in this order:
-  1. Subject first. Before writing any prompt, write three short "Image
-     angle" lines in review.txt, one per prompt: which specific part of
-     THIS issue the image shows (a key point, a task, a deadline, a
-     decision) and the real-world place or object where that happens.
-     Each prompt then depicts its angle; the three angles are different
-     parts of the issue, not three settings for the same mood.
-  2. Topic test: a reader who sees only the image should be able to guess
-     the issue's subject, not just its industry. "Healthcare" is not a
-     subject. Examples that pass: a pharmacist's hands counting tablets
-     on a tray (PBM rebates); a quiet clinic waiting room (site-of-care
-     costs); an HR office wall calendar with blank squares and one
-     square ringed in pen, beside a tray of sealed outgoing envelopes
-     (year-end filing deadlines); a payroll office desk with a closed
-     check-printing tray and a desk lamp at dusk (contribution limits
-     and payroll setup); an open filing drawer of hanging folders with
-     blank tabs (plan document compliance).
-  3. Show where the work happens. For compliance, tax, filing, limits,
-     and regulatory topics (Compliance Corner, Risk Report, and any
-     issue like them), show the employer's side: HR and payroll
-     offices, mail and filing, calendars and planning, a meeting room
-     set for open enrollment, a worksite. Clinical scenes (stethoscopes,
-     exam rooms, waiting rooms, pharmacies, hospital hallways) are
-     allowed only when the issue is about care, drugs, providers, or
-     costs of care.
-  4. Fails automatically: generic office or desk scenes (laptops,
-     glasses, plants, mugs, handshakes) unless the topic is about them;
-     stethoscopes or clinical props on a non-clinical topic; "calm
-     workplace at sunrise" mood shots; three prompts that are the same
-     idea in different rooms.
-  5. Props that can carry a subject without text: wall or desk calendars
-     with blank squares (one may be ringed or flagged); trays of sealed
-     envelopes; hanging folders or binders with blank tabs; a closed
-     ledger or check tray; a time clock; ID badge lanyards on hooks;
-     safety gear on a worksite rack (Risk Report); a set-up meeting room.
-     Anything with a printed surface (forms, labels, screens, signs)
-     must be blank, face-down, or turned away. Single blank sheets or
-     blank books on their own still fail: they read as empty.
-  6. Check before writing the files: reread each prompt against its Image
-     angle line and the topic test. Rewrite any prompt that fails. If an
-     angle can't be shown without text, pick a different angle. If the
-     best prompt is still a stretch, add a FLAGGED FOR REVIEW item: "Image
-     prompt [n] is a weak fit: [why]."
-  Image standard (all prompts): write them so an image generator
-    produces a beautiful, clean, crisp, professional image that matches
-    the quality of the article, described concretely: the setting, the
-    objects, the composition and camera angle, lighting, depth of field,
-    and a calm palette that sits well beside Atria's navy, teal, and
-    green (whites, soft blues, natural wood, plants). Write each prompt
-    as a photographer's shot list for real-looking editorial
-    photography: one real place or object as the subject, the camera
-    (e.g., 50mm, eye level, shallow depth of field), the light (e.g.,
-    soft morning window light), and the background. Put the issue's
-    subject in the first sentence of the prompt. No symbolic props or
-    visual metaphors (coins, piggy banks, gavels, shields, scales of
-    justice, puzzle pieces, arrows, floating icons, glowing networks),
-    no illustration or 3D renders. Grok makes all three featured (or
-    email) prompts as image sets 1-3 so Dustin can pick one.
-    Prefer objects and settings; include people only when the topic
-    truly needs them, and then never real or identifiable people (no
-    faces in close-up, no celebrities). No text, numbers, logos, or
-    brand names in the image. State the aspect ratio: featured 1200x762
-    landscape, with the main subject in the right two-thirds of the
-    frame and the left third plain or soft background (Atria's logo and
-    stripe overlay, _Templates/Atria-Featured-Overlay.png, covers it);
-    mid-article square, at least 800x800.
+  The mid-article <img> in wordpress.html uses exactly
+    src="[MID-ARTICLE IMAGE]" (Grok replaces it). Do not put a real
+    image URL in that src.
+  IMAGE BRIEFS (featured 1-3, mid-article, and Compliance Corner's email
+  briefs 1-3). Grok picks and licenses every photo from Envato. Claude
+  writes briefs only, one line each:
+    Subject | Setting | Mood | Orientation | Keywords | Avoid
+  Avoid must include: text, logos, brand names, illustration, 3D render,
+  AI-generated. Never write "Image:" lines, in these files or in
+  social.txt. In review.txt, note the briefs under "Image briefs".
+  Orientation: featured landscape, subject in the right two-thirds
+  (Atria's logo overlay covers the left third); mid-article square;
+  Compliance Corner email landscape. The three featured (or email)
+  briefs are different scenes so Dustin can pick one.
   PDF link: [PDF LINK] (twice) and [PDF PREVIEW] are in wordpress.html
     (Track A only); Grok replaces them with the PDF's media URL and the
     page-1 preview image's media URL.
@@ -337,27 +282,31 @@ Rules for every section:
     first-person voice.
   - LinkedIn Company: up to 3,000 characters. Written in Atria's voice
     ("we").
-  - X: up to 280 characters. Links count as 23 characters each.
+  - X: up to 280 characters. [POST LINK] and [PDF LINK] count as typed.
+    A real http or https URL counts as 23 characters.
 - Include both links as placeholders, typed exactly: [POST LINK] for the
   WordPress article and [PDF LINK] for the newsletter PDF. Blog posts with
-  no PDF use [POST LINK] only.
-- Plain text only: no markdown, no HTML. Line breaks are fine. Use no
-  more than 3 hashtags, and put them at the end.
+  no PDF use [POST LINK] only. On X, either placeholder alone is fine.
+- Plain text only: no markdown, no HTML, and no "Image:" line. Line
+  breaks are fine. Use no more than 3 hashtags, and put them at the end.
 - Keep the article's disclaimers and crisis lines (for example 988) word
   for word.
-- After each section, add a line "Characters: <count>" counted with the
-  placeholders replaced by 23-character links.
+- After each section, add a line "Characters: <count>" with [POST LINK]
+  and [PDF LINK] counted as typed, and any real http or https URL counted
+  as 23 characters.
 
 Counting: never estimate. Write the four sections, then run
   python3 count-social.py ~/out/[folder name]/[folder name]_social.txt \
     --article ~/out/[folder name]/[folder name]_wordpress.html --write
-from the kit repository. It counts each section (placeholders as 23
-characters), writes the "Characters:" lines, and prints PROBLEM lines
+from the kit repository. It counts each section ([POST LINK] and
+[PDF LINK] as typed, a real http or https URL as 23 characters), writes
+the "Characters:" lines, and prints PROBLEM lines
 for anything over a limit, longer than the article, missing a
-placeholder, over 3 hashtags, or containing markdown, HTML, or a real
-URL. Fix every PROBLEM and run it again until it prints none. If X is
-over 280, shorten X; never cut a disclaimer or crisis line from the
-longer sections to save space.
+required placeholder, over 3 hashtags, or containing markdown, HTML, or
+a real URL. On X, either placeholder alone is enough. Fix every PROBLEM
+and run it again until it prints none. If X is over 280, shorten X;
+never cut a disclaimer or crisis line from the longer sections to save
+space.
 Redrafts: rewrite social.txt from the new wordpress.html whenever the
 article changes, and run the counter again. A draft folder missing
 social.txt (older drafts) gets one on its next redraft.
@@ -378,7 +327,8 @@ Category rules:
 - Benefits 101 and Well-Being: employee-facing, plain language.
 - Well-Being: short article plus one very healthy recipe (low
   saturated fat, low sodium, low added sugar) from a public-domain
-  source with a real photo. Embed the photos (BUILD STEPS 5).
+  source. Keep the recipe source link. No activity or recipe photos
+  (BUILD STEPS 5).
 - Benefits Buzz and Compliance Corner: HR and CFO audience.
 - Compliance Corner: no payroll items. State content defaults to
   California. Minnesota or Wisconsin items are allowed only if they
@@ -393,9 +343,8 @@ using the send date). [Category] is hyphenated with no spaces:
 Benefits-101, Well-Being, Compliance-Corner, Benefits-Buzz,
 Risk-Report. Example: 2027-02-01_Benefits-101_Issue02_newsletter.pdf
 1. newsletter.pptx - editable two-page newsletter.
-2. (no PDF upload) Dustin edits the PPTX and exports the final PDF
-   himself in PowerPoint during review. The kit still builds a PDF,
-   but only to make the QA page images; never upload it.
+2. newsletter.pdf - the PDF the kit builds. Upload it with the other
+   files.
 3. wordpress.html  - Benefits 101, Benefits Buzz, Well-Being, and Risk
    Report. Never for Compliance Corner. This becomes a WordPress post that
    presents the newsletter: same content, same client-facing tone,
@@ -428,11 +377,11 @@ Risk-Report. Example: 2027-02-01_Benefits-101_Issue02_newsletter.pdf
    The Key points lines fill the "In this issue" box in the Brevo email
    template, so write exactly three.
    Compliance Corner only (it has no wordpress-post.txt): add these lines
-   after Lists for the email's hero image, following IMAGE PROMPTS and
-   the image standard above (Image angle lines in review.txt first):
-     Email image prompt: [landscape 1200x600, subject in the right two-thirds]
-     Email image prompt 2: [a clearly different photograph of the topic]
-     Email image prompt 3: [a third different photograph]
+   after Lists for the email's hero image, following IMAGE BRIEFS
+   (note them under Image briefs in review.txt):
+     Email image brief: [one line; see IMAGE BRIEFS]
+     Email image brief 2: [same format, a clearly different scene]
+     Email image brief 3: [same format, a third different scene]
      Email image alt text: [plain description]
    Lists line (Brevo lists Grok sends to, comma-separated, exact names):
      REHEARSAL or TEST rows, any category: Atria - Rehearsal
@@ -443,8 +392,8 @@ Risk-Report. Example: 2027-02-01_Benefits-101_Issue02_newsletter.pdf
      Risk Report:        Atria - Clients
    End with the Questions line and no name or sign-off.
 5. review.txt - FLAGGED FOR REVIEW section (see STEP 3), sources with
-   links, figures to double-check, topic rationale, the three Image
-   angle lines, photo sources and links (Well-Being), open questions.
+   links, figures to double-check, topic rationale, Image briefs,
+   the recipe source link (Well-Being), open questions.
 
 ============================================================
 TRACK B - TRADITIONAL PUBLIC BLOG POSTS
@@ -477,6 +426,9 @@ which is attached to the routine and cloned as the working repository.
 Do not rebuild layouts by hand and do not edit atria-kit.js; only
 write content. Never commit or push to the repository: keep issue.json
 and all output in a separate folder outside it (~/out/[folder name]/).
+No AI images and no photos in the PowerPoint or the PDF, including
+Well-Being. The mid-article <img> in wordpress.html uses
+src="[MID-ARTICLE IMAGE]".
 1. Nothing to install: the kit's npm packages, icons, and fonts are
    inside the repository. Do not run npm install, apt, or any setup
    script. If atria-kit.js is not in the working directory, say
@@ -514,23 +466,10 @@ DESIGN CONSISTENCY AND VARIETY
 4. Open both QA page images and check for overflow, overlap, or
    cut-off text. Fix by shortening copy in issue.json and rebuild.
    Never shrink fonts or edit the layout code.
-5. Well-Being photos: embed both, so the PDF needs no manual work.
-   - Recipe photo: the recipe's own photo from its public-domain source
-     (USDA MyPlate Kitchen and other U.S. government recipe pages).
-   - Activity photo: a public-domain photo that fits the article, from a
-     U.S. government source (CDC, NIH, USDA, NPS, and similar) or one
-     clearly marked public domain (CC0). No identifiable faces in close-up.
-   Download each with fetch.py or curl into ~/work/photos/ (never into
-   ~/out/, which gets uploaded), convert to JPEG no wider than 1600 px
-   (quality about 80), and set issue.json "heroPhoto": {"file":
-   "photos/<name>.jpg"} and "recipe": {"photoFile": "photos/<name>.jpg"}
-   (paths relative to issue.json). The kit crops each to its frame. Check
-   both in the QA page images. Credit the photos in the disclaimer
-   (e.g. "Photos: USDA, CDC") and list each source page and file URL in
-   review.txt. If a photo can't be downloaded or its license is unclear,
-   leave that field out (the kit shows the labeled frame) and add a
-   FLAGGED FOR REVIEW item saying which frame needs a photo and the best
-   candidate link.
+5. Well-Being is photo-free. Do not add an activity photo or a recipe
+   photo, and do not set heroPhoto or recipe.photoFile. Keep the recipe
+   source link (recipe.photoUrl). If a photo would help, write one Envato
+   image brief in review.txt under Image briefs; do not embed it.
 6. Risk Report uses a provisional layout: flag it in review.txt as a
    new template awaiting approval.
 7. Write wordpress.html, email.txt, and review.txt from the final
@@ -550,8 +489,10 @@ Base: Atria File Server/Marketing/Newsletters/
 - Atria-Content-Schedule.txt  The schedule. Read-only for this task.
 - _Templates/   Atria-WordPress-HTML-Template.html (follow exactly),
                 reference copies of the approved PPTX designs, and
-                logos. Read-only for this task. The build kit itself
-                is the attached GitHub repository (see BUILD STEPS).
+                logos. Read-only for this task, except
+                Atria-Content-Log.txt and Atria-Topic-Ideas.txt
+                (marking an idea USED stays allowed). The build kit
+                itself is the attached GitHub repository (see BUILD STEPS).
 - 1-Review/     This task writes here, and only here.
 - 2-Approved/   Dustin moves a folder here to approve it. Never write,
                 move, or delete anything in this folder.
@@ -566,14 +507,15 @@ STEP 3 - SAVE AND DELIVER
    YYYY-MM-DD_BlogPost_[short-slug], using the send/post date; TEST_ in
    front for test rows). Put every deliverable in ~/out/[folder name]/,
    and name each file with the full prefix, exactly:
-     [folder name]_newsletter.pptx, [folder name]_wordpress.html,
+     [folder name]_newsletter.pptx, [folder name]_newsletter.pdf,
+     [folder name]_wordpress.html,
      [folder name]_wordpress-post.txt and [folder name]_social.txt
      (not for Compliance Corner),
-     [folder name]_email.txt, [folder name]_review.txt (Track A; no PDF)
+     [folder name]_email.txt, [folder name]_review.txt (Track A)
    or [folder name]_wordpress.html, [folder name]_wordpress-post.txt,
      [folder name]_social.txt,
      [folder name]_review.txt
-   (Track B). Not the kit's PDF, not issue.json, not QA images.
+   (Track B). Not issue.json, not QA images.
    Never create .md files. Track A review.txt starts with: "Review:
    open the PowerPoint, edit if needed, then use Approve in the approval
    email (Atlas saves the PDF and moves this folder to 2-Approved)."
@@ -583,7 +525,7 @@ STEP 3 - SAVE AND DELIVER
    attention before approving, one per line starting "- ", most important
    first, at most 8, each one short sentence (under about 25 words)
    saying what and why: UNVERIFIED or dated figures, judgment calls on
-   wording or sensitive claims, photos not embedded, topic gaps or
+   wording or sensitive claims, topic gaps or
    deviations from an on-demand request, anything they must decide. Don't
    list routine notes. If nothing needs attention, write "- None." The
    approval email shows these lines word for word.
@@ -604,13 +546,14 @@ STEP 3 - SAVE AND DELIVER
    line of review.txt: "Upload failed for: [files] ([error]). The
    PPTX is attached to the Claude run for [date]."
 4. Update the history with the Microsoft 365 connector: read
-   Atria-Content-Log.txt, add one line per piece drafted in this run
-   (Draft date | Send date | Category | Issue | Topic | Angle | Example
-   or persona | Headline), and save it back with sharepoint_update_file
-   keeping every existing line. If you used an idea from
-   Atria-Topic-Ideas.txt, add "USED [date]" to that line the same way.
-   These two files are the only items outside 1-Review this task may
-   change.
+   Atria-Content-Log.txt, add one line for every issue drafted in this
+   run (Draft date | Send date | Category | Issue | Topic | Angle |
+   Example or persona | Headline), and save it back with
+   sharepoint_update_file keeping every existing line. If you used an
+   idea from Atria-Topic-Ideas.txt, add "USED [date]" to that line the
+   same way. Outside the new folder, a run may change only
+   Atria-Content-Log.txt and Atria-Topic-Ideas.txt. Marking used ideas
+   USED stays allowed.
 5. Never move, rename, or delete any existing SharePoint item. Never
    write to 2-Approved or 3-Published.
 6. Send one push notification (PushNotification tool) before
